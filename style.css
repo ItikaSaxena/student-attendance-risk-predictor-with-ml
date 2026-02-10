@@ -1,0 +1,92 @@
+:root {
+  --pistachio: #9dc183;
+  --pistachio-dark: #7fa56b;
+  --white: #ffffff;
+  --soft-bg: #f6faf4;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--white);
+  color: #1f2937;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ===== Animated soft background ===== */
+.bg-animated {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 10% 20%, rgba(157,193,131,0.18), transparent 40%),
+    radial-gradient(circle at 80% 30%, rgba(157,193,131,0.12), transparent 45%),
+    radial-gradient(circle at 50% 80%, rgba(157,193,131,0.15), transparent 40%);
+  animation: floatBg 14s ease-in-out infinite alternate;
+}
+
+@keyframes floatBg {
+  from { transform: translateY(0) scale(1); }
+  to   { transform: translateY(-10px) scale(1.02); }
+}
+
+/* ===== Navbar ===== */
+.pistachio-nav {
+  background: var(--pistachio);
+}
+
+.btn-pistachio {
+  background: var(--pistachio);
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+}
+.btn-pistachio:hover {
+  background: var(--pistachio-dark);
+  color: white;
+}
+
+.hero-section { min-height: 60vh; }
+
+.soft-card {
+  background: var(--soft-bg);
+  border-radius: 14px;
+  padding: 20px;
+  border: 1px solid #e7efe3;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.soft-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.06);
+}
+
+/* ===== Moving tagline (horizontal scroll) ===== */
+.tagline-wrap {
+  width: 100%;
+  overflow: hidden;
+  background: rgba(157,193,131,0.12);
+  border: 1px solid #e7efe3;
+  border-radius: 10px;
+  padding: 10px 0;
+  margin: 18px 0 24px;
+}
+
+.tagline-track {
+  display: inline-block;
+  white-space: nowrap;
+  animation: marquee 16s linear infinite;
+}
+
+.tagline {
+  display: inline-block;
+  padding: 0 40px;
+  font-weight: 600;
+  color: #2f3e2f;
+}
+
+@keyframes marquee {
+  0%   { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
